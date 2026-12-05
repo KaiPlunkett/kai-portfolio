@@ -141,3 +141,38 @@ Track numbers are consecutively `01`–`04`, and both pages reference stylesheet
 - Both HTML pages reference `?v=11` for CSS and JavaScript to avoid stale Safari caching. All V10 visuals, modal behavior, audio selection and responsive fixes are retained.
 
 After deployment, test: play Song 1, then Song 2, then Footsteps, then Heartbeat. Only the latest track should keep playing. Repeat on Mac Safari and iPhone Safari.
+
+
+## V15 — real gameplay screenshots and game-background gallery
+
+- The featured homepage game card now displays real **desktop and mobile gameplay screenshots**, taken from the game repository's `resources/screenshots/` directory. Click either screenshot to view its full original image.
+- The game case-study page now displays both real screenshots, rather than the old mock browser illustration.
+- A new **Explore the game world** section features eight selected backgrounds from the game's `resources/backgrounds/` directory. The images load on demand from GitHub's public raw-content URLs, so the originals remain in the game repository and future reuploads at the same paths are reflected here.
+- The gallery opens images in a dark pop-up matching the site, with next/previous, Escape to close, click outside, keyboard support, touch swipe, and a link to the original file.
+- The old `Stylised preview — replace with a real gameplay capture` text and related case-study placeholder art have been removed.
+- Local optimized previews are in `assets/images/`. Full desktop and mobile screenshots are packaged locally for reliable display, independent of the GitHub raw image host.
+- `?v=15` on the CSS and JS references helps prevent browser caching of old styles and interaction handlers.
+
+### Verified game repository locations
+
+- Desktop screenshot: `resources/screenshots/case-of-the-missing-locket-desktop-example.jpg`
+- Mobile screenshot: `resources/screenshots/case-of-the-missing-locket-mobile-example.jpg`
+- Artwork folder: `resources/backgrounds/`
+
+The selected gallery artwork depends on GitHub Raw being accessible to visitors. If you want to eliminate this external dependency, copy those eight WebP files into `assets/images/backgrounds/` and change the image URLs in `projects/campus-life.html` to local paths.
+
+
+## V17 — Artwork and visual design gallery
+
+The homepage includes a dedicated **Artwork** section, plus a featured Artwork project card and navigation entry. The gallery displays six assets from the public [kai-artwork repository](https://github.com/KaiPlunkett/kai-artwork) on its `main` branch:
+
+- First Iteration.png
+- Second Iteration.jpeg
+- Shape Theory.png
+- Clothing Design.png
+- Trousers Design.png
+- Miscellaneous Design.png
+
+Visitors can filter the gallery by iterations, clothing concepts, and design studies. Clicking an image opens the existing accessible fullscreen image viewer, including arrow navigation, Escape to close, and swipe on touchscreens. The viewer uses the same styling as the *Campus Life* image gallery. Artwork opens its own image group and does not mix with game backgrounds.
+
+**Hosting and performance:** Artwork image URLs point directly to the original public GitHub repository via `raw.githubusercontent.com`, so the package does not duplicate large originals. Images load lazily below the fold. This keeps the portfolio ZIP small, but first-time visitors still need to download each image they view. For better performance on mobile, consider generating optimized local WebP thumbnails in a later update. After uploading to GitHub Pages, verify the GitHub images load in desktop Safari and iPhone Safari.

@@ -232,3 +232,167 @@ if (statementTrigger && statementOverlay && statementDialog && statementClose &&
     }
   });
 }
+
+
+// V15: lightweight, accessible image viewer for real gameplay and background art.
+// Native <dialog> is intentionally avoided to match the Mac/iPhone Safari fix.
+const galleryTriggers = [...document.querySelectorAll('[data-lightbox-group][data-lightbox-src]')];
+if (galleryTriggers.length) {
+  const viewer = document.createElement('div');
+  viewer.className = 'game-viewer';
+  viewer.hidden = true;
+  viewer.setAttribute('role', 'dialog');
+  viewer.setAttribute('aria-modal', 'true');
+  viewer.setAttribute('aria-label', 'Game image viewer');
+
+  const viewerClose = document.createElement('button');
+  viewerClose.className = 'game-viewer-close';
+  viewerClose.type = 'button';
+  viewerClose.textContent = '×';
+  viewerClose.setAttribute('aria-label', 'Close image viewer');
+
+  const viewerContent = document.createElement('div');
+  viewerContent.className = 'game-viewer-content';
+  const viewerImage = document.createElement('img');
+  viewerImage.className = 'game-viewer-image';
+  viewerImage.alt = '';
+  const viewerStatus = document.createElement('p');
+  viewerStatus.className = 'game-viewer-status';
+  viewerStatus.setAttribute('role', 'status');
+  viewerStatus.hidden = true;
+  viewerContent.append(viewerImage, viewerStatus);
+
+  function makeArrow(direction, label, glyph) {
+    const button = document.createElement('button');
+    button.className = `game-viewer-${direction}`;
+    button.type = 'button';
+    button.textContent = glyph;
+    button.setAttribute('aria-label', label);
+    return button;
+  }
+  const viewerPrev = makeArrow('prev', 'Previous image', '‹');
+  const viewerNext = makeArrow('next', 'Next image', '›');
+  const viewerFoot = document.createElement('div');
+  viewerFoot.className = 'game-viewer-foot';
+  const viewerCaption = document.createElement('span');
+  viewerCaption.className = 'game-viewer-caption';
+  const viewerCount = document.createElement('span');
+  viewerCount.className = 'game-viewer-count';
+  const viewerOriginal = document.createElement('a');
+  viewerOriginal.className = 'game-viewer-original';
+  viewerOriginal.target = '_blank';
+  viewerOriginal.rel = 'noopener noreferrer';
+  viewerOriginal.textContent = 'Open original image ↗';
+  viewerFoot.append(viewerCaption, viewerCount, viewerOriginal);
+  viewer.append(viewerClose, viewerPrev, viewerContent, viewerNext, viewerFoot);
+  document.body.append(viewer);
+
+  let currentGroup = [];
+  let currentIndex = 0;
+  let previousFocus = null;
+  let touchStartX = null;
+
+  function showGalleryImage(index) {
+    currentIndex = (index + currentGroup.length) % currentGroup.length;
+    const trigger = currentGroup[currentIndex];
+    const src = trigger.dataset.lightboxSrc;
+    const caption = trigger.dataset.lightboxCaption || trigger.getAttribute('aria-label') || 'Game image';
+    viewerCaption.textContent = caption;
+    viewerCount.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+    viewerOriginal.href = src;
+    viewerPrev.hidden = viewerNext.hidden = currentGroup.length < 2;
+    viewerStatus.hidden = true;
+    viewerImage.style.display = '';
+    viewerImage.alt = caption;
+    // Avoid stale images while a larger image loads.
+    viewerImage.removeAttribute('src');
+    viewerImage.src = src;
+  }
+
+  function closeGallery() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    viewerImage.removeAttribute('src');
+    document.body.classList.remove('gallery-is-open');
+    if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+  }
+
+  galleryTriggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      previousFocus = document.activeElement;
+      currentGroup = galleryTriggers.filter(item => item.dataset.lightboxGroup === trigger.dataset.lightboxGroup && !item.closest("[hidden]"));
+      viewer.hidden = false;
+      document.body.classList.add('gallery-is-open');
+      showGalleryImage(currentGroup.indexOf(trigger));
+      viewerClose.focus();
+    });
+  });
+  viewerClose.addEventListener('click', closeGallery);
+  viewerPrev.addEventListener('click', () => showGalleryImage(currentIndex - 1));
+  viewerNext.addEventListener('click', () => showGalleryImage(currentIndex + 1));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer || event.target === viewerContent) closeGallery();
+  });
+  viewerImage.addEventListener('error', () => {
+    viewerImage.style.display = 'none';
+    viewerStatus.textContent = 'Could not load the image. Use “Open original image” below.';
+    viewerStatus.hidden = false;
+  });
+
+  document.addEventListener('keydown', event => {
+    if (viewer.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeGallery();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showGalleryImage(currentIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showGalleryImage(currentIndex + 1);
+    } else if (event.key === 'Tab') {
+      // Keep keyboard focus inside the modal (the visible links and buttons).
+      const focusable = [viewerClose, viewerPrev, viewerNext, viewerOriginal].filter(item => !item.hidden);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  viewerContent.addEventListener('touchstart', event => {
+    touchStartX = event.touches.length === 1 ? event.touches[0].clientX : null;
+  }, {passive:true});
+  viewerContent.addEventListener('touchend', event => {
+    if (touchStartX === null || !event.changedTouches.length || currentGroup.length < 2) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 60) showGalleryImage(currentIndex + (delta < 0 ? 1 : -1));
+    touchStartX = null;
+  }, {passive:true});
+}
+
+
+// V17: category browser for the artwork gallery. All files remain available
+// through the full-size viewer; the currently active filter limits navigation.
+const artworkFilters = [...document.querySelectorAll('[data-artwork-filter]')];
+const artworkTiles = [...document.querySelectorAll('[data-artwork-category]')];
+const artworkCount = document.getElementById('artwork-count');
+artworkFilters.forEach(button => button.addEventListener('click', () => {
+  const category = button.dataset.artworkFilter;
+  artworkFilters.forEach(filter => {
+    const active = filter === button;
+    filter.classList.toggle('active', active);
+    filter.setAttribute('aria-pressed', String(active));
+  });
+  let visible = 0;
+  artworkTiles.forEach(tile => {
+    tile.hidden = category !== 'all' && tile.dataset.artworkCategory !== category;
+    if (!tile.hidden) visible += 1;
+  });
+  if (artworkCount) artworkCount.textContent = `${visible} ${visible === 1 ? 'artwork' : 'artworks'}`;
+}));
