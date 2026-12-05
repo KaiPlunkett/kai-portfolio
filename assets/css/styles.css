@@ -169,3 +169,17 @@
   .brand-mark{width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.artwork-project-image img{transition:none}}
+
+
+/* V20: Keep followed links legible on the site's dark background.
+   Preserve the original accent links and the dark text on lime buttons. */
+a:visited { color: #e2ebf1; }
+a:visited:hover { color: var(--lime); }
+a.text-link:visited,
+.statement-copy a:visited,
+.statement-dialog-footer a:visited { color: var(--lime); }
+a.button.primary:visited,
+a.button.primary:visited:hover { color: #14200c; }
+a.button.ghost:visited,
+a.button.ghost:visited:hover { color: var(--ink); }
+a.skip-link:visited { color: #000; }

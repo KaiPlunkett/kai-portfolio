@@ -180,3 +180,13 @@ Visitors can filter the gallery by iterations, clothing concepts, and design stu
 ## V18 case-study cleanup
 
 Removed the public-facing setup reminder and README disclaimer from the Campus Life case-study page. No other website content or functionality was changed.
+
+## V19: macOS files
+
+The root `.gitignore` ignores `.DS_Store` files anywhere in this repository. If a `.DS_Store` was already committed, remove it from Git tracking with `git rm --cached .DS_Store` (adjust the path if it is in a subfolder), then commit the removal. The local file is not deleted by that command.
+
+## V20: Accessible visited-link colours
+
+- Previously visited hyperlinks now use a light, high-contrast colour instead of turning black against the dark site background.
+- Accent links stay lime, and primary lime-background buttons retain their dark text for contrast.
+- CSS and JavaScript references are versioned `v=20` so Safari refreshes its cached assets after publication.
