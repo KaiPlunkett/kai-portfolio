@@ -196,3 +196,26 @@ The root `.gitignore` ignores `.DS_Store` files anywhere in this repository. If 
 The "View full image ↗" controls in the game case study are HTML `<button>` elements, not hyperlinks.
 Unlike visited links, their text colour must be set explicitly to avoid inheriting black from Safari's native button styling.
 V21 sets an ivory foreground (`#f1f0e9`) on the capture controls and gallery captions in all relevant states and bumps the CSS/JS query-string version in both HTML pages. No image, gallery, or playback behaviour has changed.
+
+## V22
+
+Removed the public-facing “Recommended additions” placeholder from the Campus Life case-study page. No other site content or styling was changed.
+
+
+## V24: Twine editor screenshots under “Under the hood”
+
+The Campus Life case-study page now has a **separate three-image gallery** beneath
+**Under the hood** featuring the actual CSS, JavaScript and game-logic screenshots
+merged into the game repository's `main` branch. The gallery uses the site's
+existing lightbox (previous/next, keyboard, touch/swipe and close controls) and
+keeps these screenshots separate from the gameplay and background-art galleries.
+
+Images load lazily from these verified original repository files:
+- `resources/screenshots/case-of-the-missing-locket-twine-css-example.png`
+- `resources/screenshots/case-of-the-missing-locket-twine-jscript-example.png`
+- `resources/screenshots/case-of-the-missing-locket-twine-logic-example.png`
+
+These are remote GitHub-hosted images, not copies included in this ZIP. Loading
+and viewing them requires an internet connection; their URLs are static to avoid
+GitHub API limits or additional JavaScript downloads. This update keeps all
+other portfolio sections unchanged.

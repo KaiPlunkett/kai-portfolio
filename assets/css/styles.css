@@ -202,3 +202,15 @@ button.gallery-tile:focus-visible {
 .gallery-tile .gallery-tile-caption span {
   color: #f1f0e9;
 }
+
+
+/* V24: Twine editor source screenshots in the Under the hood section. */
+.twine-editor-gallery{margin-top:30px;padding-top:28px;border-top:1px solid #39434f}
+.twine-editor-gallery h3{font-size:clamp(21px,2.2vw,27px);margin:0 0 11px}
+.twine-editor-gallery>p{font-size:14px;line-height:1.75;color:#c5d0d7;margin:0 0 19px}
+.twine-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.twine-editor-grid .gallery-tile{aspect-ratio:16/10;background:#151d26}
+.twine-editor-grid .gallery-tile img{object-fit:contain;object-position:center center}
+.twine-editor-grid .gallery-tile-caption{color:#f6f7f7}
+.twine-editor-gallery .text-link{display:inline-block}
+@media(max-width:650px){.twine-editor-gallery{margin-top:23px;padding-top:22px}.twine-editor-grid{grid-template-columns:1fr}}
