@@ -246,3 +246,11 @@ body > main, body > footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ambient-scene { animation: none; transform: none; }
 }
+
+
+/* V26: Show the full character artwork without cropping tall designs. */
+.artwork-grid .gallery-tile img{object-fit:contain;object-position:center;background:#131a21}
+.artwork-grid .gallery-tile-caption{align-items:flex-end;color:#f1f0e9}
+.artwork-caption-copy{display:flex;flex-direction:column;gap:4px;min-width:0;line-height:1.35}
+.artwork-caption-project{display:block;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#bdf1d9}
+@media(max-width:650px){.artwork-caption-project{font-size:9px;letter-spacing:.065em}}

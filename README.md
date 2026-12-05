@@ -229,3 +229,24 @@ other portfolio sections unchanged.
 - Animation uses only `transform` (no scroll listeners or JavaScript) and remains static when `prefers-reduced-motion: reduce` is enabled.
 - To adjust strength, edit `.ambient-scene { opacity: .29; }` in `assets/css/styles.css`; try `.18` for even more subtlety. To change speed, edit `54s` in its `animation` rule.
 - Both pages use `styles.css?v=25` and `main.js?v=25` to reduce browser caching issues during redeployment.
+
+
+## V26 — Artwork repository restructure and WebP migration
+
+Updated the Artwork section for the current `KaiPlunkett/kai-artwork` repository's
+nested WebP paths on `main`. The site now lists all **11 available WebP images**:
+
+- `campus-life/barc/` — one Barc character design
+- `campus-life/rafa/` — five Rafa character images and studies
+- `forgotten-icons/malcolm/` — four Malcolm character and clothing designs
+- `shape-theory/` — one shape theory study
+
+Replaced obsolete root-level PNG/JPEG artwork links and updated the Artwork cover
+image to the Rafa WebP headshot. Filters now correspond to the three project areas:
+Campus Life, Forgotten Icons, and Shape Theory. The full-size viewer continues
+to support keyboard arrows, swipe, and category-limited image navigation.
+Gallery thumbnails use `object-fit: contain` so character artwork isn't cropped.
+
+The previously mentioned Malcolm second full-body iteration isn't currently present
+on `main`, so it is not linked. Artwork still loads remotely from GitHub, not from
+a duplicate bundled in this website ZIP. Both pages use `?v=26` asset versions.
