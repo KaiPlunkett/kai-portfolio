@@ -67,3 +67,190 @@
   white-space: nowrap;
 }
 .contact-github-button .button-arrow { line-height: 1; font-size: 1.15em; }
+
+
+/* V15 — authentic Campus Life artwork and image viewer. Original site palette retained. */
+.featured-media{background:linear-gradient(140deg,#19252b,#2b3b43);isolation:isolate;min-height:390px;position:relative}
+.featured-media .visual-tag{z-index:4;pointer-events:none;background:#101820d9;backdrop-filter:blur(6px)}
+.featured-media button{font:inherit;cursor:zoom-in;border:0;color:var(--ink)}
+.featured-desktop-shot{position:absolute;inset:0;padding:0;margin:0;width:100%;height:100%;overflow:hidden;background:#142027;display:block}
+.featured-desktop-shot img{width:100%;height:100%;object-fit:cover;object-position:center 21%;display:block;transition:transform .3s ease}
+.featured-desktop-shot::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0811179e);pointer-events:none}
+.featured-desktop-shot:hover img{transform:scale(1.025)}
+.featured-shot-label{position:absolute;z-index:2;left:26px;bottom:24px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;display:flex;align-items:center;gap:10px;background:#101820dc;border:1px solid #a0b2b2a1;border-radius:6px;padding:8px 11px}
+.featured-mobile-shot{position:absolute;z-index:3;right:24px;bottom:19px;display:block;width:126px;height:248px;border:5px solid #1b242b;border-radius:18px;background:#07090d;box-shadow:0 8px 32px #000b,0 0 0 1px #f3f5f38c;padding:0;overflow:hidden;transition:transform .25s}
+.featured-mobile-shot:hover{transform:translateY(-5px)}
+.featured-mobile-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.mobile-preview-label{position:absolute;bottom:0;left:0;right:0;padding:7px 4px;background:#0d141fe6;text-align:center;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.09em}
+.game-captures-heading{margin-bottom:24px}
+.game-captures{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:22px;align-items:stretch}
+.capture-card{margin:0;min-width:0;background:var(--bg2);border:1px solid #46525b;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.capture-card figcaption{color:#c5d3d5;font-size:13px;font-weight:700;padding:12px 16px;border-top:1px solid #39434e}
+.capture-button{position:relative;display:block;width:100%;min-width:0;height:410px;padding:0;border:0;cursor:zoom-in;background:#090c12;overflow:hidden}
+.capture-button img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .3s ease}
+.capture-button:hover img{transform:scale(1.025)}
+.capture-card-mobile .capture-button img{object-fit:contain;background:#080b0e}
+.capture-expand{position:absolute;bottom:12px;right:13px;background:#111b23de;border:1px solid #8daba9a6;padding:7px 11px;border-radius:7px;font-size:12px;font-weight:700;pointer-events:none}
+.game-gallery-section{border-top:1px solid #343d47;padding-top:68px;padding-bottom:70px}
+.game-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.gallery-tile{position:relative;display:block;width:100%;min-width:0;padding:0;border:1px solid #4d5a65;border-radius:12px;overflow:hidden;background:#18232c;cursor:zoom-in;color:var(--ink);font:inherit;aspect-ratio:4/3;text-align:left}
+.gallery-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .27s ease}
+.gallery-tile:hover img{transform:scale(1.045)}
+.gallery-tile-caption{position:absolute;bottom:0;left:0;right:0;padding:20px 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:7px;background:linear-gradient(transparent,#0a141df2);font-size:12px;font-weight:700;text-shadow:0 2px 6px #000c}
+.featured-media button:focus-visible,.capture-button:focus-visible,.gallery-tile:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+/* Gallery viewer uses plain elements rather than native dialog for consistent Safari support. */
+.game-viewer{position:fixed;inset:0;z-index:260;background:#04080bef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 66px 28px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.game-viewer[hidden]{display:none!important}
+.game-viewer-content{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;position:relative}
+.game-viewer-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 15px 60px #000a}
+.game-viewer-close,.game-viewer-prev,.game-viewer-next{cursor:pointer;color:white;background:#202a34e6;border:1px solid #707d88;border-radius:10px;display:grid;place-items:center;font:700 28px/1 'DM Sans',sans-serif}
+.game-viewer-close:hover,.game-viewer-prev:hover,.game-viewer-next:hover{color:var(--lime);border-color:var(--lime)}
+.game-viewer-close{position:absolute;right:17px;top:16px;z-index:3;width:44px;height:44px}
+.game-viewer-prev,.game-viewer-next{width:43px;height:54px;position:absolute;top:50%;z-index:2;transform:translateY(-50%)}
+.game-viewer-prev{left:13px}.game-viewer-next{right:13px}
+.game-viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(900px,100%);font-size:13px;color:#e4e9ed;flex-wrap:wrap}
+.game-viewer-count{color:#b5c0c9;font-size:12px;white-space:nowrap}
+.game-viewer-original{font-size:12px;color:var(--lime);text-decoration:underline}
+.game-viewer-status{font-size:13px;color:#c3ced6;text-align:center}
+.gallery-is-open{overflow:hidden}
+@media(max-width:950px){.game-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .featured-media{min-height:305px}
+  .featured-shot-label{font-size:9px;left:13px;bottom:14px;padding:7px 9px}
+  .featured-mobile-shot{width:84px;height:172px;right:13px;bottom:15px;border-width:3px;border-radius:11px}
+  .mobile-preview-label{font-size:8px}
+  .game-captures{grid-template-columns:1fr}
+  .capture-button{height:310px}
+  .capture-card-mobile .capture-button{height:330px}
+  .game-gallery-grid{gap:11px}
+  .gallery-tile-caption{font-size:10px;padding:18px 7px 7px}
+  .game-viewer{padding:66px 12px 18px;gap:9px}
+  .game-viewer-close{top:12px;right:12px}
+  .game-viewer-prev,.game-viewer-next{top:auto;bottom:60px;transform:none;width:48px;height:42px}
+  .game-viewer-prev{left:15px}.game-viewer-next{right:15px}
+  .game-viewer-content{padding-bottom:46px}
+  .game-viewer-foot{justify-content:center;text-align:center;gap:6px}
+  .game-viewer-caption{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.featured-desktop-shot img,.gallery-tile img,.capture-button img,.featured-mobile-shot{transition:none}}
+
+
+/* V17 artwork gallery — reuse the existing palette, filters and Safari-compatible lightbox. */
+@media(min-width:951px){
+  .project-grid.artwork-enabled{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-grid.artwork-enabled .project-card.featured{grid-column:1/-1}
+  .project-grid.artwork-enabled .project-card:not(.featured) .project-content{padding:26px}
+  .project-grid.artwork-enabled .project-card:not(.featured) .project-content h3{font-size:clamp(21px,2vw,28px)}
+}
+.artwork-project-image{position:relative;display:block;width:100%;height:310px;overflow:hidden;background:#232d35}
+.artwork-project-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.artwork-project-image:hover img{transform:scale(1.035)}
+.artwork-project-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#101820e8);padding:32px 18px 14px;display:flex;justify-content:space-between;gap:12px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:#f6f7f7}
+.artwork-section{scroll-margin-top:82px}
+.artwork-toolbar{display:flex;align-items:baseline;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.artwork-toolbar .filter-row{margin-bottom:24px}
+.artwork-count{color:var(--muted);font-size:12px;white-space:nowrap}
+.artwork-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.artwork-grid .gallery-tile{aspect-ratio:4/3}
+.artwork-grid .gallery-tile img{object-fit:cover;object-position:center}
+.artwork-grid .gallery-tile[hidden]{display:none}
+.artwork-grid .gallery-tile-caption{font-size:13px;padding:32px 14px 12px}
+.artwork-repo-link{margin:25px 0 0}
+.artwork-project-image:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+@media(max-width:950px){.artwork-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .nav-shell nav{gap:9px;font-size:10px}
+  .artwork-grid{gap:12px}
+  .artwork-grid .gallery-tile-caption{font-size:11px;padding:24px 10px 9px}
+  .artwork-count{margin-bottom:16px}
+}
+@media(max-width:380px){
+  .nav-shell nav{gap:7px;font-size:9.5px}
+  .brand-mark{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.artwork-project-image img{transition:none}}
+
+
+/* V20: Keep followed links legible on the site's dark background.
+   Preserve the original accent links and the dark text on lime buttons. */
+a:visited { color: #e2ebf1; }
+a:visited:hover { color: var(--lime); }
+a.text-link:visited,
+.statement-copy a:visited,
+.statement-dialog-footer a:visited { color: var(--lime); }
+a.button.primary:visited,
+a.button.primary:visited:hover { color: #14200c; }
+a.button.ghost:visited,
+a.button.ghost:visited:hover { color: var(--ink); }
+a.skip-link:visited { color: #000; }
+
+
+/* V21: Native screenshot controls need an explicit foreground.
+   V20's a:visited rule cannot affect a <button>, whose browser default is dark. */
+button.capture-button,
+button.capture-button:hover,
+button.capture-button:focus-visible,
+button.capture-button:active,
+button.gallery-tile,
+button.gallery-tile:hover,
+button.gallery-tile:focus-visible {
+  color: #f1f0e9;
+}
+.capture-button .capture-expand,
+.capture-button .capture-expand span,
+.gallery-tile .gallery-tile-caption,
+.gallery-tile .gallery-tile-caption span {
+  color: #f1f0e9;
+}
+
+
+/* V24: Twine editor source screenshots in the Under the hood section. */
+.twine-editor-gallery{margin-top:30px;padding-top:28px;border-top:1px solid #39434f}
+.twine-editor-gallery h3{font-size:clamp(21px,2.2vw,27px);margin:0 0 11px}
+.twine-editor-gallery>p{font-size:14px;line-height:1.75;color:#c5d0d7;margin:0 0 19px}
+.twine-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.twine-editor-grid .gallery-tile{aspect-ratio:16/10;background:#151d26}
+.twine-editor-grid .gallery-tile img{object-fit:contain;object-position:center center}
+.twine-editor-grid .gallery-tile-caption{color:#f6f7f7}
+.twine-editor-gallery .text-link{display:inline-block}
+@media(max-width:650px){.twine-editor-gallery{margin-top:23px;padding-top:22px}.twine-editor-grid{grid-template-columns:1fr}}
+
+
+/* V25 — ambient Ken Burns background, deliberately understated.
+   One local, optimised game image; no JavaScript, external requests or scroll effects.
+   The image stays behind content and is never interactive. */
+body { isolation: isolate; }
+/* Explicit stacking keeps the decorative layer behind page content in Safari. */
+body > main, body > footer { position: relative; z-index: 1; }
+.ambient-scene {
+  position: fixed;
+  inset: -10vh -8vw;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(120deg, rgba(16,18,25,.45), rgba(16,18,25,.15) 54%, rgba(16,18,25,.55)),
+    url('../images/ambient-campus-gate.webp');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .29;
+  transform: translate3d(-1.3%, .7%, 0) scale(1.035);
+  transform-origin: center;
+  animation: ambient-ken-burns 54s ease-in-out infinite alternate;
+}
+@keyframes ambient-ken-burns {
+  from { transform: translate3d(-1.3%, .7%, 0) scale(1.035); }
+  to   { transform: translate3d(1.3%, -1.1%, 0) scale(1.115); }
+}
+/* Respect visitors' motion preferences, including Safari/iOS. */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene { animation: none; transform: none; }
+}
+
+
+/* V26: Show the full character artwork without cropping tall designs. */
+.artwork-grid .gallery-tile img{object-fit:contain;object-position:center;background:#131a21}
+.artwork-grid .gallery-tile-caption{align-items:flex-end;color:#f1f0e9}
+.artwork-caption-copy{display:flex;flex-direction:column;gap:4px;min-width:0;line-height:1.35}
+.artwork-caption-project{display:block;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#bdf1d9}
+@media(max-width:650px){.artwork-caption-project{font-size:9px;letter-spacing:.065em}}
