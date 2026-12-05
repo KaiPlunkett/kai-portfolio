@@ -176,3 +176,7 @@ The homepage includes a dedicated **Artwork** section, plus a featured Artwork p
 Visitors can filter the gallery by iterations, clothing concepts, and design studies. Clicking an image opens the existing accessible fullscreen image viewer, including arrow navigation, Escape to close, and swipe on touchscreens. The viewer uses the same styling as the *Campus Life* image gallery. Artwork opens its own image group and does not mix with game backgrounds.
 
 **Hosting and performance:** Artwork image URLs point directly to the original public GitHub repository via `raw.githubusercontent.com`, so the package does not duplicate large originals. Images load lazily below the fold. This keeps the portfolio ZIP small, but first-time visitors still need to download each image they view. For better performance on mobile, consider generating optimized local WebP thumbnails in a later update. After uploading to GitHub Pages, verify the GitHub images load in desktop Safari and iPhone Safari.
+
+## V18 case-study cleanup
+
+Removed the public-facing setup reminder and README disclaimer from the Campus Life case-study page. No other website content or functionality was changed.
