@@ -214,3 +214,35 @@ button.gallery-tile:focus-visible {
 .twine-editor-grid .gallery-tile-caption{color:#f6f7f7}
 .twine-editor-gallery .text-link{display:inline-block}
 @media(max-width:650px){.twine-editor-gallery{margin-top:23px;padding-top:22px}.twine-editor-grid{grid-template-columns:1fr}}
+
+
+/* V25 — ambient Ken Burns background, deliberately understated.
+   One local, optimised game image; no JavaScript, external requests or scroll effects.
+   The image stays behind content and is never interactive. */
+body { isolation: isolate; }
+/* Explicit stacking keeps the decorative layer behind page content in Safari. */
+body > main, body > footer { position: relative; z-index: 1; }
+.ambient-scene {
+  position: fixed;
+  inset: -10vh -8vw;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(120deg, rgba(16,18,25,.45), rgba(16,18,25,.15) 54%, rgba(16,18,25,.55)),
+    url('../images/ambient-campus-gate.webp');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .29;
+  transform: translate3d(-1.3%, .7%, 0) scale(1.035);
+  transform-origin: center;
+  animation: ambient-ken-burns 54s ease-in-out infinite alternate;
+}
+@keyframes ambient-ken-burns {
+  from { transform: translate3d(-1.3%, .7%, 0) scale(1.035); }
+  to   { transform: translate3d(1.3%, -1.1%, 0) scale(1.115); }
+}
+/* Respect visitors' motion preferences, including Safari/iOS. */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene { animation: none; transform: none; }
+}

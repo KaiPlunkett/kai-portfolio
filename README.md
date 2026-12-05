@@ -219,3 +219,13 @@ These are remote GitHub-hosted images, not copies included in this ZIP. Loading
 and viewing them requires an internet connection; their URLs are static to avoid
 GitHub API limits or additional JavaScript downloads. This update keeps all
 other portfolio sections unchanged.
+
+
+## V25 — subtle Ken Burns background
+
+- Both pages now use a full-viewport, non-interactive background with a very slow 54-second CSS zoom-and-pan animation.
+- Background artwork is a cropped, slightly softened **real Campus Life screenshot** at `assets/images/ambient-campus-gate.webp` (no unrelated stock images). It excludes the screenshot's title/caption.
+- The animation is translucent and darkened behind all text, projects, audio controls and image galleries, preserving the original minimalist charcoal design. Cards and controls do not move.
+- Animation uses only `transform` (no scroll listeners or JavaScript) and remains static when `prefers-reduced-motion: reduce` is enabled.
+- To adjust strength, edit `.ambient-scene { opacity: .29; }` in `assets/css/styles.css`; try `.18` for even more subtlety. To change speed, edit `54s` in its `animation` rule.
+- Both pages use `styles.css?v=25` and `main.js?v=25` to reduce browser caching issues during redeployment.
