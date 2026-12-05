@@ -183,3 +183,22 @@ a.button.primary:visited:hover { color: #14200c; }
 a.button.ghost:visited,
 a.button.ghost:visited:hover { color: var(--ink); }
 a.skip-link:visited { color: #000; }
+
+
+/* V21: Native screenshot controls need an explicit foreground.
+   V20's a:visited rule cannot affect a <button>, whose browser default is dark. */
+button.capture-button,
+button.capture-button:hover,
+button.capture-button:focus-visible,
+button.capture-button:active,
+button.gallery-tile,
+button.gallery-tile:hover,
+button.gallery-tile:focus-visible {
+  color: #f1f0e9;
+}
+.capture-button .capture-expand,
+.capture-button .capture-expand span,
+.gallery-tile .gallery-tile-caption,
+.gallery-tile .gallery-tile-caption span {
+  color: #f1f0e9;
+}

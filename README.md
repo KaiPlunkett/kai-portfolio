@@ -190,3 +190,9 @@ The root `.gitignore` ignores `.DS_Store` files anywhere in this repository. If 
 - Previously visited hyperlinks now use a light, high-contrast colour instead of turning black against the dark site background.
 - Accent links stay lime, and primary lime-background buttons retain their dark text for contrast.
 - CSS and JavaScript references are versioned `v=20` so Safari refreshes its cached assets after publication.
+
+## V21 — Screenshot button text contrast (Mac Safari)
+
+The "View full image ↗" controls in the game case study are HTML `<button>` elements, not hyperlinks.
+Unlike visited links, their text colour must be set explicitly to avoid inheriting black from Safari's native button styling.
+V21 sets an ivory foreground (`#f1f0e9`) on the capture controls and gallery captions in all relevant states and bumps the CSS/JS query-string version in both HTML pages. No image, gallery, or playback behaviour has changed.
